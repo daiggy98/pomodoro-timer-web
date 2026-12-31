@@ -1,0 +1,104 @@
+:root {
+  --color-background: #c8473d;
+  --color-text: #ffffff;
+  --color-button: #a93a31;
+  --color-button-hover: #96322a;
+  --color-primary: #ffffff;
+  --color-primary-hover: #fbe6e3;
+  --color-primary-text: #a3352c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Segoe UI", sans-serif;
+}
+
+.pomodoro {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.time {
+  margin: 24px 0 40px;
+  font-size: clamp(88px, 28vw, 160px);
+  font-weight: 700;
+  line-height: 1;
+  /* 숫자가 바뀌어도 폭이 흔들리지 않도록 고정폭 숫자 사용 */
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.button {
+  flex: 1;
+  padding: 16px 0;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-button);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--color-button-hover);
+}
+
+.button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.button-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.settings-button {
+  margin-top: 24px;
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.settings-button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.button:focus-visible,
+.settings-button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}

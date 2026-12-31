@@ -39,6 +39,12 @@ body {
   font-weight: 700;
 }
 
+.clock {
+  margin-top: 12px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
 .time {
   margin: 24px 0 40px;
   font-size: clamp(88px, 28vw, 160px);

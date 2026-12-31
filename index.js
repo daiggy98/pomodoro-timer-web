@@ -3,6 +3,7 @@ const STORAGE_KEY = "pomodoro-minutes";
 const DEFAULT_MINUTES = 25;
 
 const timeElement = document.getElementById("time");
+const clockElement = document.getElementById("clock");
 const startButton = document.getElementById("start-button");
 const stopButton = document.getElementById("stop-button");
 const resetButton = document.getElementById("reset-button");
@@ -24,6 +25,13 @@ function render() {
   const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
   const seconds = String(totalSeconds % 60).padStart(2, "0");
   timeElement.textContent = `${minutes}:${seconds}`;
+}
+
+function renderClock() {
+  const now = new Date();
+  clockElement.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
+    .map((value) => String(value).padStart(2, "0"))
+    .join(":");
 }
 
 // 탭이 백그라운드에 있으면 setInterval이 늦어질 수 있어서
@@ -91,3 +99,6 @@ window.onstorage = applySetting;
 window.onpageshow = applySetting;
 
 render();
+renderClock();
+// 초가 바뀌는 시점과 어긋나지 않도록 1초보다 짧은 간격으로 갱신한다.
+setInterval(renderClock, 200);
